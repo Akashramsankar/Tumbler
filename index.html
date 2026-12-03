@@ -6816,7 +6816,13 @@
           }
 
           // Click Event
-          dayBtn.onclick = () => loadDate(tempDate);
+          // The archive opens on top of the Today page, so leave it first or
+          // the chosen puzzle loads hidden behind it.
+          dayBtn.onclick = () => {
+            hideToday();
+            tdPausedAt = null;
+            loadDate(tempDate);
+          };
           grid.appendChild(dayBtn);
         }
 
