@@ -10,7 +10,7 @@ importScripts("https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-comp
 // ── CACHE CONFIG ────────────────────────────────────────────────────────────
 // Bump the version number any time you update index.html or other assets.
 // This forces the old cache to clear and the new files to download.
-const CACHE_VERSION = "tumbler-v13";
+const CACHE_VERSION = "tumbler-v14";
 
 const CACHE_ASSETS = [
   "/Tumbler/",
@@ -18,6 +18,7 @@ const CACHE_ASSETS = [
   "/Tumbler/manifest.json",
   "/Tumbler/css/workshop.css",
   "/Tumbler/css/theme.css",
+  "/Tumbler/js/workshop-games.js",
   "/Tumbler/icons/icon.svg",
   "/Tumbler/icons/icon-192.png",
   "/Tumbler/icons/icon-512.png",
