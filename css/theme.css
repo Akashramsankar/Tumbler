@@ -163,3 +163,15 @@ header .calendar-btn, header .help-icon{display:none!important;}
 .today-tools .k-ib{width:40px!important; height:40px;}
 .today-top .brand-name{font-size:1.45rem;}
 @media (max-width:380px){ .today-top .brand-name{display:none;} }
+
+/* Phones: the puzzle number squeezed to "NO. 3…" beside the name, and the
+   toolbar's four buttons overflowed at 320px. Drop the number (it's on the
+   Today page) and show Crew as an icon like Games and Weekly. */
+@media (max-width:380px){
+  header .masthead-meta{display:none;}
+}
+@media (max-width:360px){
+  .toolbar-btn > span:not(.toolbar-label){display:none;}
+  .toolbar-btn{padding:0 12px;}
+  .intel-btn{padding:0 12px;}
+}
