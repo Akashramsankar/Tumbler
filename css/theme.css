@@ -1,0 +1,165 @@
+/* Tumbler on the workshop kit: colours, then the board.
+   Load after css/workshop.css. Tumbler's modals and buttons use their own class
+   names (tutorial-modal, stats-content, tutorial-btn…), so they are mapped onto
+   the kit here rather than in the shared file. */
+
+:root{
+  --game:#FF7AB6;
+  --game-tint:#FFE0EE;
+
+  /* Dials: locked / close / far fill; text on them is always ink */
+  --dial-lock:#3DBE74;
+  --dial-close:#FFC83D;
+  --dial-far:#F2603F;
+  --color-correct:#1F8A4F;   /* green used as text */
+  --color-close:#9A6B00;     /* amber used as text */
+  --color-far:#C23A1C;       /* red used as text */
+  --tile-close:var(--dial-close);
+  --color-cash:#1F7A45;
+
+  --key-bg:var(--k-paper);
+  --key-text:var(--k-ink);
+  --key-disabled:#EDE4D3;
+  --tick:#17140F;
+  --tick-opacity:.35;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --color-correct:#6FDA9C; --color-close:#FFC83D; --color-far:#FF8A6B; --color-cash:#6FDA9C;
+    --key-bg:#22201B; --key-text:#F4EEE2; --key-disabled:#1B1915; --tick:#EDE6D8; --tick-opacity:.45;
+  }
+}
+:root[data-theme="dark"]{
+  --color-correct:#6FDA9C; --color-close:#FFC83D; --color-far:#FF8A6B; --color-cash:#6FDA9C;
+  --key-bg:#22201B; --key-text:#F4EEE2; --key-disabled:#1B1915; --tick:#EDE6D8; --tick-opacity:.45;
+}
+
+body{padding:0 16px 28px;}
+.ico{stroke-width:2.1;}
+
+/* ---------- Board header ---------- */
+header{max-width:500px; margin-bottom:12px;}
+header .sub-text{display:none;}
+header .masthead-meta{display:block; margin:0; font-family:var(--font-label); font-size:.7rem; font-weight:700; letter-spacing:.06em;
+  color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; text-transform:uppercase;}
+header .masthead-meta::before{content:none!important;}
+header .k-timer{margin:0 0 0 auto; padding:0 12px; width:auto; font-size:1rem; letter-spacing:0;}
+header .k-timer #timer{min-width:0; font-weight:800; color:var(--ink);}
+header .k-timer.warning, header .k-timer.danger{animation:none; color:var(--ink); border-color:var(--rule);}
+header{gap:8px;}
+header .k-timer{padding:0 11px;}
+.today-tools .mute-btn{position:static; width:44px!important; height:44px; padding:0;}
+.today-tools .mute-btn svg{width:22px; height:22px; stroke-width:2.1;}
+header .help-btn{order:10;}
+header .calendar-btn, header .help-icon{display:none!important;}
+
+/* Milestone card sits under the header now */
+.streak-card{border:2px solid var(--rule); border-radius:14px; box-shadow:3px 3px 0 var(--shadow-c); background:var(--card);}
+.streak-fill{background:var(--game);}
+
+/* ---------- Toolbar (Crew · Games · Weekly · Intel) ---------- */
+.toolbar{gap:8px;}
+.toolbar-btn, .intel-btn{height:44px; border:2px solid var(--rule); border-radius:999px; background:var(--card); color:var(--ink);
+  box-shadow:2px 2px 0 var(--shadow-c); font-family:var(--font-display); font-weight:800; font-size:.88rem;
+  transition:transform .08s ease, box-shadow .08s ease;}
+.toolbar-btn:hover, .intel-btn:hover:not(:disabled){border-color:var(--rule); background:var(--card); box-shadow:2px 2px 0 var(--shadow-c);}
+.toolbar-btn:active, .intel-btn:active:not(:disabled){transform:translate(2px,2px); box-shadow:none;}
+.intel-btn{background:var(--game); color:var(--on-game); border-color:var(--k-ink);}
+.intel-btn:hover:not(:disabled){background:var(--game); border-color:var(--k-ink);}
+.intel-btn .intel-cost{color:var(--on-game); font-family:var(--font-label); font-weight:700;}
+.intel-btn:disabled{background:var(--card); color:var(--ink-muted); border-color:var(--rule); box-shadow:none;}
+:root[data-theme="dark"] .intel-btn:not(:disabled){box-shadow:2px 2px 0 #000;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .intel-btn:not(:disabled){box-shadow:2px 2px 0 #000;} }
+
+#intel-panel{background:var(--card); border:2px solid var(--rule); border-radius:14px; box-shadow:3px 3px 0 var(--shadow-c);}
+
+/* ---------- Dials ---------- */
+.row::before{font-family:var(--font-label); font-size:.8rem; color:var(--ink-faint);}
+.row.active::before{color:var(--ink);}
+.tile{border:2.5px solid var(--rule); background:var(--card); box-shadow:0 2px 0 var(--rule);
+  font-family:var(--font-display); font-weight:800; color:var(--ink);}
+.row:not(.active) .tile:not(.evaluated):not([data-status="filled"]){border:2px dashed var(--rule-faint); background:transparent; box-shadow:none;}
+.tile[data-status="filled"]{border-color:var(--rule); border-width:3px;}
+.tile.evaluated, .tile.correct, .tile.close, .tile.far{color:var(--k-ink)!important; border-color:var(--k-ink)!important; box-shadow:0 2px 0 var(--k-ink);}
+.tile.correct{background:var(--dial-lock);}
+.tile.close{background:var(--dial-close);}
+.tile.far{background:var(--dial-far);}
+.indicator{background:var(--k-paper)!important; border:1.5px solid var(--k-ink); color:var(--k-ink)!important; font-weight:800; font-size:.55rem;}
+.tile.close .indicator, .tile.far .indicator{color:var(--k-ink);}
+
+/* ---------- Legend ---------- */
+.legend{color:var(--ink); font-weight:700;}
+.legend-item{color:var(--ink); font-weight:700; font-size:.8rem;}
+.legend .dot{width:14px; height:14px; border:2px solid var(--k-ink); box-sizing:border-box;}
+.legend .legend-item:nth-child(1) .dot{background:var(--dial-far)!important;}
+.legend .legend-item:nth-child(2) .dot{background:var(--dial-close)!important;}
+.legend .legend-item:nth-child(3) .dot{background:var(--dial-lock)!important;}
+
+/* ---------- Keyboard ---------- */
+.key{border:2px solid var(--rule); border-radius:8px; box-shadow:0 2px 0 var(--rule); background-color:var(--key-bg); color:var(--key-text);
+  font-family:var(--font-display); font-weight:800; font-size:1.1rem;}
+.key:active{transform:translateY(2px); box-shadow:none; background-color:var(--key-bg);}
+.key::after{font-family:var(--font-label); color:var(--ink-faint);}
+.key-row .key.wide:first-child{background-color:var(--game); color:var(--on-game); border-color:var(--k-ink); box-shadow:0 2px 0 var(--k-ink);}
+.key.correct{background-color:var(--dial-lock); color:var(--k-ink); border-color:var(--k-ink); box-shadow:0 2px 0 var(--k-ink);}
+.key.correct::after{color:rgba(23,20,15,.6);}
+.key.correct[data-disabled="true"]{background-color:var(--dial-lock)!important; color:var(--k-ink)!important;}
+:root[data-theme="dark"] .key{box-shadow:0 2px 0 var(--rule);}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .key{box-shadow:0 2px 0 var(--rule);} }
+
+.keyboard-toggle-btn{background:var(--card); color:var(--ink); border:2px solid var(--rule); font-family:var(--font-label); font-weight:700;}
+.keyboard-toggle-opt.active{background:var(--game); color:var(--on-game);}
+
+/* ---------- Toast ---------- */
+.toast{font-family:var(--font-ui);}
+
+/* ---------- Modals (Tumbler's own shells) ---------- */
+.stats-modal, .tutorial-modal, .group-modal, #turf-rules-modal{background:rgba(23,20,15,.55);}
+.stats-content, .tutorial-content, .group-content, .turf-rules-content{background:var(--card); border:var(--k-line) solid var(--rule);
+  border-radius:20px; box-shadow:6px 6px 0 var(--shadow-c);}
+.stats-content h2, .tutorial-content h2, .group-content h2, .slide-title, .mission-title{font-family:var(--font-display); font-weight:800; letter-spacing:-.02em;}
+.tutorial-btn, .group-action-btn, .turf-rules-close{background:var(--game); color:var(--on-game); border:var(--k-line) solid var(--k-ink); border-radius:999px;
+  font-family:var(--font-display); font-weight:800; font-size:1rem; box-shadow:4px 4px 0 var(--k-ink); transition:transform .08s ease, box-shadow .08s ease;}
+.tutorial-btn:hover, .group-action-btn:hover, .turf-rules-close:hover{background:var(--game); filter:none;}
+.tutorial-btn:active, .group-action-btn:active{transform:translate(4px,4px); box-shadow:none;}
+.tutorial-btn.accent, .group-action-btn.accent{background:var(--game); color:var(--on-game); border-color:var(--k-ink);}
+.tutorial-btn.accent:hover, .group-action-btn.accent:hover{background:var(--game); filter:none;}
+.close-stats, .group-action-btn.secondary, .crew-btn-compact{background:var(--card)!important; color:var(--ink)!important; border:var(--k-line) solid var(--rule)!important;
+  font-family:var(--font-display); font-weight:800!important; box-shadow:4px 4px 0 var(--shadow-c)!important;}
+.close-stats:hover, .group-action-btn.secondary:hover{background:var(--card)!important;}
+.close-stats:active, .group-action-btn.secondary:active{transform:translate(4px,4px); box-shadow:none!important;}
+:root[data-theme="dark"] .tutorial-btn:not(.close-stats), :root[data-theme="dark"] .group-action-btn:not(.secondary), :root[data-theme="dark"] .turf-rules-close{box-shadow:4px 4px 0 #000;}
+:root[data-theme="dark"] .tutorial-btn:not(.accent):hover, :root[data-theme="dark"] .group-action-btn:not(.secondary):not(.accent):hover, :root[data-theme="dark"] .turf-rules-close:hover{background:var(--game);}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .tutorial-btn:not(.close-stats), :root:not([data-theme="light"]) .group-action-btn:not(.secondary), :root:not([data-theme="light"]) .turf-rules-close{box-shadow:4px 4px 0 #000;}
+  :root:not([data-theme="light"]) .tutorial-btn:not(.accent):hover, :root:not([data-theme="light"]) .group-action-btn:not(.secondary):not(.accent):hover, :root:not([data-theme="light"]) .turf-rules-close:hover{background:var(--game);}
+}
+.panel, .tool-card, .countdown-display{border:2px solid var(--rule); border-radius:14px; background:var(--card); box-shadow:2px 2px 0 var(--shadow-c);}
+.dot.active{background:var(--ink);}
+.demo-tile{border:2.5px solid var(--rule); font-family:var(--font-display); font-weight:800;}
+.demo-tile.correct, .demo-tile.close, .demo-tile.far{color:var(--k-ink)!important; border-color:var(--k-ink);}
+.demo-tile.correct{background:var(--dial-lock)!important;}
+.demo-tile.close{background:var(--dial-close)!important;}
+.demo-tile.far{background:var(--dial-far)!important;}
+.clue-text strong{color:var(--ink)!important;}
+.distribution-bar{background:var(--ink-faint); color:var(--card); border-radius:6px;}
+.distribution-bar.current{background:var(--game); color:var(--on-game); border:2px solid var(--k-ink);}
+.cal-day{border:2px solid var(--rule); border-radius:10px; box-shadow:2px 2px 0 var(--shadow-c);}
+.cal-day.current{outline:3px solid var(--game); outline-offset:1px;}
+.game-card.featured{border-color:var(--rule);}
+
+/* ---------- Today page ---------- */
+#ready-modal.modal.today{position:fixed; inset:0; width:100%; height:100%;}
+.tb-mini{display:flex; justify-content:center; gap:14px; padding:4px 0;}
+.tb-mini i{width:56px; height:56px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; border-radius:50%;
+  border:2.5px solid var(--rule); background:var(--card); box-shadow:0 3px 0 var(--rule); font-style:normal; font-family:var(--font-display);
+  font-weight:800; font-size:1.5rem; color:var(--ink-faint);}
+.tb-pitch{margin:0; font-size:.95rem; line-height:1.35; color:var(--ink);}
+.tb-record{display:flex; justify-content:space-between; font-size:.9rem; color:var(--ink-muted); margin-top:-6px;}
+.tb-record b{color:var(--ink); font-weight:800;}
+#ready-start-btn:disabled{cursor:not-allowed;}
+/* Tumbler has a fourth tool (sound), so its Today header is tighter */
+.today-tools{gap:6px;}
+.today-tools .k-ib{width:40px!important; height:40px;}
+.today-top .brand-name{font-size:1.45rem;}
+@media (max-width:380px){ .today-top .brand-name{display:none;} }

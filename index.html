@@ -10,8 +10,8 @@
 
     <!-- ── PWA ── -->
     <link rel="manifest" href="/Tumbler/manifest.json" />
-    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFE0EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14130F" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <!-- iOS specific -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -55,10 +55,10 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@500;700&display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -2610,10 +2610,22 @@
   }
   .ngb-close:hover{background:var(--surface-2); color:var(--ink);}
 </style>
+    <link rel="stylesheet" href="css/workshop.css" />
+    <link rel="stylesheet" href="css/theme.css" />
   </head>
   <body>
     <header>
-      <button class="help-icon" onclick="showTutorial()" aria-label="How to play" title="How to play">?</button>
+    <button class="k-ib back-btn" id="backBtn" type="button" aria-label="Back to today" title="Back to today">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+      <h1>Tumbler</h1>
+      <div class="sub-text">Crack the code</div>
+      <div class="masthead-meta" id="masthead-meta"></div>
+      <span class="k-timer timer-display" aria-label="Time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span id="timer">0:00</span></span>
+      <button class="k-ib help-btn" id="helpBtn" type="button" onclick="showTutorial()" aria-label="How to play" title="How to play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg>
+      </button>
+      <!-- These live on the Today page now; kept so existing code can find them. -->
       <button
         id="calendar-button"
         class="calendar-btn"
@@ -2643,26 +2655,8 @@
         <svg class="ico ico-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>
         <svg class="ico ico-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
       </button>
-      <h1>Tumbler</h1>
-      <div class="sub-text">Crack the code</div>
-      <div class="masthead-meta" id="masthead-meta"></div>
-      <!-- Timer moved to be part of the header flow -->
-      <div class="timer-display">
-        <svg
-          class="timer-icon"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 16 14"></polyline>
-        </svg>
-        <span id="timer">00:00</span>
-      </div>
-
+      <button class="stats-btn" id="statsBtn" type="button" onclick="showStats()" aria-label="Statistics" hidden></button>
+    </header>
       <div id="streak-indicator" class="streak-card" style="display: none">
         <div class="streak-card-title" id="streak-current">0-day streak</div>
         <div class="streak-card-sub" id="streak-subtitle">Keep it going</div>
@@ -2675,16 +2669,6 @@
         </div>
       </div>
 
-      <button class="stats-btn" onclick="showStats()" aria-label="Statistics"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Stats</span></button>
-      <button
-        class="mute-btn stats-btn"
-        onclick="toggleMute()"
-        style="right: 90px"
-        aria-label="Mute"
-      >
-        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-      </button>
-    </header>
 
   <div class="new-game-banner" id="newGameBanner">
     <a class="ngb-link" href="https://akashramsankar.github.io/fulcrum/" target="_blank" rel="noopener">
@@ -2814,84 +2798,71 @@
       </div>
     </div>
 
-    <div id="ready-modal" class="tutorial-modal">
-      <div class="tutorial-content" style="max-width: 380px">
-        <div class="mission-header">
-          <h2 class="mission-title" id="ready-puzzle-title">
-            Today's heist
-          </h2>
-          <div class="mission-subtitle" id="ready-puzzle-number">
-            No. 1
+    <!-- Today: Tumbler's front page. The board waits behind it; Play starts the clock. -->
+    <div id="ready-modal" class="modal today">
+      <div class="today-page">
+        <div class="today-top">
+          <div class="brand"><span class="brand-mark" aria-hidden="true">T</span><span class="brand-name">Tumbler</span></div>
+          <nav class="today-tools">
+            <button class="k-ib" type="button" onclick="showTutorial()" aria-label="How to play" title="How to play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg>
+            </button>
+            <button class="k-ib" type="button" onclick="showStats()" aria-label="Statistics" title="Statistics">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>
+            </button>
+            <button class="k-ib mute-btn" type="button" onclick="toggleMute()" aria-label="Mute" title="Sound">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+            </button>
+            <button class="k-ib k-theme" type="button" onclick="toggleTheme()" aria-label="Switch theme" title="Theme">
+              <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+              <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            </button>
+          </nav>
+        </div>
+
+        <section class="today-hero">
+          <div class="hero-meta">
+            <span class="k-chip" id="ready-puzzle-number">No. 1</span>
+            <span class="hero-diff">6 tries</span>
           </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-label">Your record</div>
-          <div class="panel-stats">
-            <div class="panel-stat">
-              <div class="panel-stat-value" id="ready-streak">0</div>
-              <div class="panel-stat-label">Streak</div>
-            </div>
-            <div class="panel-stat">
-              <div class="panel-stat-value" id="ready-cash">$0</div>
-              <div class="panel-stat-label">Total stash</div>
-            </div>
+          <h2 id="ready-puzzle-title">Today's vault</h2>
+          <div class="tb-mini" aria-label="Four hidden letters">
+            <i>?</i>
+            <i>?</i>
+            <i>?</i>
+            <i>?</i>
           </div>
+          <p class="tb-pitch">Crack the 4-letter code. Arrows say which way to turn each dial: <b>▲</b> close, <b>▲▲</b> far.</p>
+          <div class="tb-record"><span>Total stash <b id="ready-cash">$0</b></span><span id="ready-streak" hidden>0</span></div>
+          <button class="k-btn primary" id="ready-start-btn" type="button" onclick="startCracking()">Play</button>
+          <div class="hero-note" id="ready-sync-status"></div>
+          <div class="hero-note" id="ready-crew-status"></div>
+        </section>
+
+        <button class="today-extra" id="ready-crew-btn" type="button" onclick="openGroupModal()">
+          <span class="te-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.3M18 14.3c1.8.8 3 2.6 3 4.7"/></svg></span>
+          <span class="te-body"><span class="te-title">Your crew</span><span class="te-desc">See who cracked today's vault, and how fast</span></span>
+          <svg class="te-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <div class="today-streak">
+          <span class="streak-pill" id="tdStreak"></span>
+          <span class="today-links">
+            <button class="k-link" type="button" onclick="openWeeklyHeist()">Weekly heist</button>
+            <button class="k-link" type="button" onclick="showCalendar()">Archive</button>
+          </span>
         </div>
+        <div class="today-days" id="tdDays"></div>
 
-        <div
-          id="ready-crew-status"
-          style="
-            font-size: 0.85rem;
-            color: var(--ink-soft);
-            line-height: 1.5;
-            margin-bottom: 12px;
-            text-align: center;
-            min-height: 1.2em;
-          "
-        ></div>
-
-        <div
-          id="ready-sync-status"
-          style="
-            font-size: 0.8rem;
-            color: var(--color-close);
-            line-height: 1.4;
-            margin-bottom: 12px;
-            text-align: center;
-            min-height: 1.2em;
-          "
-        ></div>
-
-        <div
-          style="
-            font-size: 0.85rem;
-            color: var(--ink-soft);
-            line-height: 1.5;
-            margin-bottom: 20px;
-            text-align: center;
-          "
-        >
-          The timer starts when you begin.
-        </div>
-
-        <div style="display: flex; gap: 10px; flex-direction: column">
-          <button class="tutorial-btn" id="ready-start-btn" onclick="startCracking()">
-            Start
-          </button>
-          <button
-            id="ready-crew-btn"
-            class="tutorial-btn crew-btn-compact"
-            onclick="openGroupModal()"
-          >
-            <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2a5 5 0 0 1 6 5.8"/></svg>View crew
-          </button>
-          <button
-            class="tutorial-btn crew-btn-compact"
-            onclick="openWeeklyHeist()"
-          >
-            <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2"/></svg>Weekly heist · up to $25,000
-          </button>
+        <div class="today-more">
+          <span class="k-label">More from the workshop</span>
+          <div class="more-row">
+          <a class="more-game" href="https://akashramsankar.github.io/TypeSet/" target="_blank" rel="noopener"><span class="more-mark" style="--m:#FFC83D">T</span>Typeset</a>
+          <a class="more-game" href="https://akashramsankar.github.io/currents/" target="_blank" rel="noopener"><span class="more-mark" style="--m:#6E9BFF">C</span>Currents</a>
+          <a class="more-game" href="https://akashramsankar.github.io/Cascade/" target="_blank" rel="noopener"><span class="more-mark" style="--m:#2EC4B6">C</span>Cascade</a>
+          <a class="more-game" href="https://akashramsankar.github.io/fulcrum/" target="_blank" rel="noopener"><span class="more-mark" style="--m:#B8E04A">F</span>Fulcrum</a>
+          <a class="more-game" href="https://akashramsankar.github.io/pathword/" target="_blank" rel="noopener"><span class="more-mark" style="--m:#A78BFA">P</span>Pathword</a>
+          </div>
         </div>
       </div>
     </div>
@@ -4960,7 +4931,10 @@
             createKeyboard(); // Add keyboard after restoring
             document.removeEventListener("keydown", handleKeydown);
             document.addEventListener("keydown", handleKeydown);
-            return; // Resume from saved state
+            stopTimer();
+            tdPausedAt = Date.now();
+            showReadyModal(); // Resume from the Today page
+            return;
           }
 
           updateStreakIndicator();
@@ -4977,11 +4951,10 @@
           updateKeyboardVisuals();
 
           // Show appropriate modal
+          showReadyModal(); // Today page → timer starts from Play
           if (!localStorage.getItem("tumblerTutorialSeen")) {
-            showTutorial(); // First-time: tutorial → timer starts when closed
+            showTutorial(); // First-time: How to play opens over it
             localStorage.setItem("tumblerTutorialSeen", "true");
-          } else {
-            showReadyModal(); // Returning users: ready modal → timer starts when clicked
           }
         } catch (error) {
           showMessage("Error loading word lists. Please refresh.");
@@ -4989,6 +4962,7 @@
       }
 
       function startTimer() {
+        if (onToday()) return; // Play on the Today page starts it
         const timerElement = document.getElementById("timer");
         const timerDisplay = document.querySelector(".timer-display");
 
@@ -5010,10 +4984,7 @@
           const minutes = Math.floor(elapsed / 60);
           const seconds = elapsed % 60;
 
-          timerElement.textContent = `${String(minutes).padStart(
-            2,
-            "0",
-          )}:${String(seconds).padStart(2, "0")}`;
+          timerElement.textContent = `${minutes}:${String(seconds).padStart(2, "0")}`;
 
           // Visual feedback based on time
           timerDisplay.classList.remove("warning", "danger");
@@ -6251,6 +6222,7 @@
 
       function handleKeydown(e) {
         if (document.body.classList.contains("weekly-open")) return;
+        if (onToday()) return;
         if (!isInputEnabled) return;
         const key = e.key.toUpperCase();
         if (key === "ENTER") submitGuess();
@@ -7219,18 +7191,94 @@
         }
       }
 
+      /* ---------------- Today page ----------------
+         Tumbler's front page: today's vault, the streak, the last five days and
+         the other games. The board waits behind it and the clock starts from Play.
+         Back from the board pauses the clock; Play resumes it. */
+      let tdPausedAt = null;
+      const TD_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      const TD_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+      const TD_FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5.5 1 1 1.5 2 1.5 3 1-1.5 1.5-4.5 1.5-7.5z"/></svg>';
+
+      function onToday() {
+        const m = document.getElementById("ready-modal");
+        return !!m && m.classList.contains("show");
+      }
+
+      function hideToday() {
+        document.getElementById("ready-modal").classList.remove("show");
+      }
+
+      function readDailySave(d) {
+        try { return JSON.parse(localStorage.getItem(getStorageKey(d)) || "null"); } catch (e) { return null; }
+      }
+
+      function tdRenderDays() {
+        const base = new Date();
+        base.setHours(0, 0, 0, 0);
+        const cells = [];
+        for (let i = 0; i < 5; i++) {
+          const d = new Date(base);
+          d.setDate(base.getDate() - i);
+          if (getPuzzleNumber(d) < 1) { cells.push('<span class="day none" aria-hidden="true"></span>'); continue; }
+          const save = readDailySave(d);
+          const started = !!localStorage.getItem(getActiveSessionKey(d));
+          const name = i === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" });
+          let cls = "day", dot = "", txt;
+          if (save && (save.cashWon || save.cash || 0) > 0) {
+            dot = TD_CHECK; txt = `${save.attempts}/6`;
+            if (i === 0) cls += " today won";
+          } else if (save) {
+            cls += i === 0 ? " today" : " miss"; dot = TD_X; txt = "X/6";
+          } else if (i === 0) {
+            cls += " today"; txt = started ? "Resume" : "Play";
+          } else if (started) {
+            cls += " miss"; txt = "Open";
+          } else {
+            cls += " miss"; dot = TD_X; txt = "Miss";
+          }
+          cells.push(`<button class="${cls}" type="button" data-offset="${i}" aria-label="${name}: ${txt}"><span class="dl">${name}</span><span class="dd">${dot}</span><span class="dt">${txt}</span></button>`);
+        }
+        document.getElementById("tdDays").innerHTML = cells.join("");
+      }
+
+      document.getElementById("tdDays").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-offset]");
+        if (!b) return;
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() - Number(b.dataset.offset));
+        if (isSameLocalDay(d, currentPlayDate)) {
+          document.getElementById("ready-start-btn").click();
+          return;
+        }
+        hideToday();
+        tdPausedAt = null;
+        loadDate(d);
+      });
+
       function showReadyModal() {
         const modal = document.getElementById("ready-modal");
         const puzzleNum = getPuzzleNumber(currentPlayDate);
         const syncStatusEl = document.getElementById("ready-sync-status");
         const startBtn = document.getElementById("ready-start-btn");
+        const isToday = isPlayingTodaysPuzzle();
+        const dateLabel = currentPlayDate.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" });
 
         document.getElementById("ready-puzzle-number").textContent =
-          `No. ${puzzleNum}`;
+          `No. ${puzzleNum} · ${isToday ? dateLabel : "Archive"}`;
+        document.getElementById("ready-puzzle-title").textContent =
+          isToday ? "Today's vault" : `Vault of ${dateLabel}`;
         document.getElementById("ready-streak").textContent =
           stats.currentStreak;
         document.getElementById("ready-cash").textContent =
           `$${new Intl.NumberFormat("en-US").format(stats.totalCash || 0)}`;
+
+        const pill = document.getElementById("tdStreak");
+        const streak = stats.currentStreak || 0;
+        pill.classList.toggle("cold", !streak);
+        pill.innerHTML = `${TD_FLAME}${streak ? `${streak}-day streak` : "Start a streak"}`;
+        tdRenderDays();
 
         // Crew context: show how many crew members already solved today
         const crewStatusEl = document.getElementById("ready-crew-status");
@@ -7254,19 +7302,41 @@
           syncStatusEl.style.color = "var(--color-close)";
         }
         if (startBtn) {
-          const canStartImmediately = canAcceptGameInput();
+          const inProgress = !!startTime && !isGameOver;
+          startBtn.textContent = isGameOver ? "See result" : inProgress ? "Resume" : "Play";
+          const canStartImmediately = isGameOver || canAcceptGameInput();
           startBtn.disabled = !canStartImmediately;
           startBtn.style.opacity = canStartImmediately ? "1" : "0.55";
           startBtn.style.cursor = canStartImmediately ? "pointer" : "not-allowed";
         }
 
         setInputEnabled(false);
-        modal.style.display = "flex";
+        modal.classList.add("show");
+        modal.scrollTop = 0;
         refreshDailyScoreSyncState();
       }
 
+      // Back from the board: pause the clock, keep the game, show the Today page.
+      function backToToday() {
+        if (startTime && !isGameOver && timerInterval) {
+          tdPausedAt = Date.now();
+          stopTimer();
+          saveCurrentGameState();
+        }
+        showReadyModal();
+      }
+      document.getElementById("backBtn").addEventListener("click", backToToday);
+
       async function startCracking() {
         const startBtn = document.getElementById("ready-start-btn");
+
+        if (isGameOver) {
+          hideToday();
+          const save = readDailySave(currentPlayDate);
+          if (save) showWinModal(save.attempts, save.cashWon, save.solveTime || 0);
+          return;
+        }
+
         const originalText = startBtn ? startBtn.textContent : "";
 
         if (startBtn) {
@@ -7279,17 +7349,19 @@
         const canStart = await ensureDailyScoreSyncBeforeInput();
         if (!canStart) {
           if (startBtn) {
-            startBtn.textContent = originalText || "Start";
+            startBtn.textContent = originalText || "Play";
           }
           return;
         }
 
-        document.getElementById("ready-modal").style.display = "none";
+        hideToday();
+        if (tdPausedAt && startTime) startTime += Date.now() - tdPausedAt;
+        tdPausedAt = null;
         setInputEnabled(true);
         startTimer();
 
         if (startBtn) {
-          startBtn.textContent = originalText || "Start";
+          startBtn.textContent = originalText || "Play";
           startBtn.disabled = false;
           startBtn.style.opacity = "1";
           startBtn.style.cursor = "pointer";
@@ -7313,10 +7385,6 @@
         .addEventListener("click", (e) => {
           if (e.target.id === "tutorial-modal") closeTutorial();
         });
-
-      document.getElementById("ready-modal").addEventListener("click", (e) => {
-        if (e.target.id === "ready-modal") startCracking();
-      });
 
       document
         .getElementById("protector-confirm-modal")
@@ -11267,8 +11335,8 @@
         async function openWeeklyHeist() {
           closeMoreGames();
           const readyModal = document.getElementById("ready-modal");
-          if (readyModal.style.display === "flex") {
-            readyModal.style.display = "none";
+          if (readyModal.classList.contains("show")) {
+            readyModal.classList.remove("show");
             returnToReadyModal = true;
           }
           document.body.classList.add("weekly-open");
@@ -11342,7 +11410,7 @@
           stopWeeklyTimer();
 
           // Daily puzzle not started yet → put its ready screen back
-          if (returnToReadyModal && !startTime && !isGameOver) {
+          if (returnToReadyModal) {
             showReadyModal();
           }
           returnToReadyModal = false;
@@ -11650,7 +11718,7 @@
         var btn = document.getElementById("theme-button");
         if (btn) btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
         document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
-          m.setAttribute("content", dark ? "#171512" : "#f6f3ec");
+          m.setAttribute("content", dark ? "#14130F" : "#FFE0EE");
         });
       }
       function toggleTheme() {
@@ -11674,8 +11742,8 @@
           try {
             const d = currentPlayDate instanceof Date ? currentPlayDate : new Date();
             const n = getPuzzleNumber(d);
-            const label = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-            el.textContent = `No. ${n} · ${label}`;
+            const archive = !isSameLocalDay(new Date(), d);
+            el.textContent = `No. ${n}${archive ? " · Archive" : ""}`;
           } catch (e) {
             el.textContent = "";
           }
