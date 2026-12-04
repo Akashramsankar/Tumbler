@@ -3295,9 +3295,8 @@
         >
           <h2 style="margin: 0">Crew</h2>
           <button
-            class="help-icon"
+            class="crew-close"
             onclick="closeGroupModal()"
-            style="position: static; width: 28px; height: 28px; color: var(--ink-muted)"
             aria-label="Close"
           >
             <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -3305,62 +3304,13 @@
         </div>
 
         <!-- ADD THIS NEW SECTION: User Info Card (only shown when logged in) -->
-        <div
-          id="user-info-card"
-          style="
-            display: none;
-            background: var(--safe-inset);
-            padding: 12px 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            border: 1px solid var(--safe-border);
-          "
-        >
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-            "
-          >
+        <div id="user-info-card" class="crew-card" style="display: none">
+          <div class="crew-id">
             <div>
-              <div
-                style="
-                  font-size: 0.75rem;
-                  color: var(--ink-muted);
-                  text-transform: uppercase;
-                  letter-spacing: 1px;
-                  margin-bottom: 4px;
-                "
-              >
-                Your Codename
-              </div>
-              <div
-                style="
-                  font-size: 1.3rem;
-                  font-weight: 700;
-                  color: var(--color-correct);
-                "
-                id="user-name-display"
-              >
-                ---
-              </div>
+              <div class="crew-kicker">Your codename</div>
+              <div class="crew-codename" id="user-name-display">---</div>
             </div>
-            <button
-              onclick="showNameEdit()"
-              style="
-                background: var(--key-bg);
-                color: var(--text-color);
-                border: none;
-                padding: 8px 12px;
-                border-radius: 6px;
-                cursor: pointer;
-                font-size: 0.85rem;
-                font-weight: 700;
-              "
-            >
-              Edit
-            </button>
+            <button class="crew-edit" onclick="showNameEdit()">Edit</button>
           </div>
         </div>
 
@@ -3368,15 +3318,7 @@
         <div id="badge-showcase" style="display: none">
           <div class="badge-showcase">
             <div class="showcase-label">Crew &amp; career badges</div>
-            <div
-              style="
-                font-size: 0.7rem;
-                color: var(--ink-muted);
-                text-align: center;
-                margin-bottom: 10px;
-                line-height: 1.5;
-              "
-            >
+            <div class="showcase-note">
               Weekly crew badges reset every Monday.<br />
               Master Thief badges are permanent: Bronze $1M, Silver $5M, Gold $10M career stash.
             </div>
@@ -3390,19 +3332,9 @@
         </div>
 
         <!-- Name Edit Panel (hidden by default) -->
-        <div
-          id="name-edit-panel"
-          style="
-            display: none;
-            background: var(--safe-inset);
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            border: 1px solid var(--color-close);
-          "
-        >
-          <div style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 10px">
-            Change Codename
+        <div id="name-edit-panel" class="crew-card" style="display: none">
+          <div class="crew-kicker" style="margin-bottom: 10px">
+            Change codename
           </div>
           <input
             type="text"
@@ -3428,24 +3360,12 @@
               Cancel
             </button>
           </div>
-          <div style="font-size: 0.75rem; color: var(--ink-muted); margin-top: 8px">
-            Updates across all crews
-          </div>
+          <div class="crew-fine">Updates across all crews</div>
         </div>
 
         <!-- Crew Selector (only shown when multiple crews) -->
         <div id="crew-selector" style="display: none; margin-bottom: 15px">
-          <div
-            style="
-              font-size: 0.8rem;
-              color: var(--ink-muted);
-              margin-bottom: 8px;
-              text-transform: uppercase;
-              letter-spacing: 1px;
-            "
-          >
-            Select crew
-          </div>
+          <div class="crew-kicker" style="margin-bottom: 8px">Select crew</div>
           <select
             id="crew-dropdown"
             class="group-input"
@@ -3520,21 +3440,9 @@
         </div>
 
         <div id="view-leaderboard" style="display: none">
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              margin-bottom: 10px;
-              color: var(--ink-muted);
-              font-size: 0.8rem;
-            "
-          >
+          <div class="crew-bar">
             <span id="display-group-name">Crew: --</span>
-            <span
-              style="cursor: pointer; text-decoration: underline"
-              onclick="logoutGroup()"
-              >Leave</span
-            >
+            <button type="button" class="crew-leave" onclick="logoutGroup()">Leave</button>
           </div>
 
           <!-- Add Join New Crew Button -->
@@ -3584,7 +3492,7 @@
             </button>
           </div>
 
-          <div id="lb-crew-stats" style="display:none; background: var(--safe-inset); border: 1px solid var(--safe-border); border-radius: 8px; padding: 12px; margin-bottom: 12px; display: none;"></div>
+          <div id="lb-crew-stats" style="display: none"></div>
 
           <div id="lb-list" style="min-height: 200px">
             <div style="text-align: center; padding: 20px; color: var(--ink-faint)">
@@ -8599,19 +8507,10 @@
             const playedToday = members.filter(
               (d) => (d.lastPlayed || 0) >= todayStart.getTime(),
             ).length;
-            crewStatsEl.innerHTML = `<div style="display:flex; justify-content:space-around; text-align:center;">
-                <div>
-                  <div style="font-size:1rem; font-weight:700; color:var(--color-cash);">${totalStash >= 1000000 ? `$${(totalStash / 1000000).toFixed(1)}M` : `$${(totalStash / 1000).toFixed(0)}k`}</div>
-                  <div style="font-size:0.65rem; color:var(--ink-muted); margin-top:2px;">Crew Stash</div>
-                </div>
-                <div>
-                  <div style="font-size:1rem; font-weight:700; color:var(--color-correct);">${playedToday}/${members.length}</div>
-                  <div style="font-size:0.65rem; color:var(--ink-muted); margin-top:2px;">Played Today</div>
-                </div>
-                <div>
-                  <div style="font-size:1rem; font-weight:700; color:var(--color-close);">$${bestHeist.toLocaleString()}</div>
-                  <div style="font-size:0.65rem; color:var(--ink-muted); margin-top:2px;">Best Heist</div>
-                </div>
+            crewStatsEl.innerHTML = `<div class="crew-stats">
+                <div><b>${totalStash >= 1000000 ? `$${(totalStash / 1000000).toFixed(1)}M` : `$${(totalStash / 1000).toFixed(0)}k`}</b><span>Crew stash</span></div>
+                <div><b>${playedToday}/${members.length}</b><span>Played today</span></div>
+                <div><b>$${bestHeist.toLocaleString()}</b><span>Best heist</span></div>
               </div>`;
             crewStatsEl.style.display = "block";
           } else {
@@ -8862,9 +8761,7 @@
           }
 
           const html = `
-            <div class="lb-row" style="${
-              isMe ? "background:rgba(106, 170, 100, 0.1);" : ""
-            }">
+            <div class="lb-row${isMe ? " you" : ""}">
                 <div class="lb-rank ${rankClass}">${currentRank}</div>
                 <div class="lb-user">${escapeHTML(nick)} ${badgeHTML}${provisionalBadge} ${
                   isMe ? "(You)" : ""
@@ -8951,7 +8848,7 @@
 
               list.insertAdjacentHTML(
                 "beforeend",
-                `<div class="lb-row" style="${isMe ? "background:rgba(106, 170, 100, 0.1);" : ""}">
+                `<div class="lb-row${isMe ? " you" : ""}">
                   <div class="lb-rank ${rankClass}">${currentRank}</div>
                   <div class="lb-user">${escapeHTML(nick)} ${isMe ? "(You)" : ""}</div>
                   <div class="lb-score">
