@@ -57,6 +57,20 @@ header .calendar-btn, header .help-icon{display:none!important;}
 .streak-card{border:2px solid var(--rule); border-radius:14px; box-shadow:3px 3px 0 var(--shadow-c); background:var(--card);}
 .streak-fill{background:var(--game);}
 
+/* ---------- Column rhythm ----------
+   Header, streak card, new-game banner, toolbar and the solved card stack with
+   one 12px gap. The header already gives 12px below it, so each block only
+   spaces itself from the next one. */
+.streak-card{margin:0 auto 12px;}
+.new-game-banner{margin-bottom:12px;}
+/* Once solved there is no guess to toast about, so the empty slot that keeps
+   the board from jumping mid-game no longer takes up space; any toast floats
+   over the gap instead of pushing the card down. */
+.toolbar:has(~ #countdown-container){margin-bottom:12px;}
+#message-container:has(+ #countdown-container){min-height:0; height:0; position:relative; z-index:20;}
+#countdown-container{margin-bottom:12px;}
+#countdown-container .countdown-display{margin:0;}
+
 /* ---------- Toolbar (Crew · Games · Weekly · Intel) ---------- */
 .toolbar{gap:8px;}
 .toolbar-btn, .intel-btn{height:44px; border:2px solid var(--rule); border-radius:999px; background:var(--card); color:var(--ink);
