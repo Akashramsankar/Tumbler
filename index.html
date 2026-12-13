@@ -5750,6 +5750,9 @@
                 cashWon,
               );
               saveTodayGame(currentRow + 1, cashWon, solveTime);
+              if (isToday && window.WorkshopGames) {
+                WorkshopGames.record("tumbler", { tries: currentRow + 1, label: currentRow + 1 + (currentRow === 0 ? " try" : " tries") });
+              }
               localStorage.setItem("tumblerStats", JSON.stringify(stats));
               saveProfileToFirebase();
 
